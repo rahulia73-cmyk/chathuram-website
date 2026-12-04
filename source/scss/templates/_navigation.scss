@@ -1,5 +1,9 @@
 .top-header {
   font-size: 15px;
+
+  a {
+    white-space: nowrap;
+  }
   transition: transform .2s ease;
   transform-origin: top;
   font-weight: 600;
@@ -92,6 +96,16 @@
 
 .nav-item {
   margin: 0 12px;
+  white-space: nowrap;
+
+  // six links plus the button: a little tighter on smaller laptops
+  @media (min-width: 992px) and (max-width: 1199px) {
+    margin: 0 7px;
+
+    .nav-link {
+      font-size: 17px !important;
+    }
+  }
   position: relative;
 
   .nav-link {
