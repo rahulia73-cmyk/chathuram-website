@@ -18,6 +18,35 @@
 	// Current year in footer
 	$('[data-year]').text(new Date().getFullYear());
 
+	// Job application form: opens the applicant's email app with the details filled in,
+	// so they can attach their CV before sending
+	$('[data-mailto-form]').on('submit', function (e) {
+		e.preventDefault();
+		var form = this;
+		var to = String($(form).data('mailto-form'));
+		var get = function (name) {
+			var field = form.elements[name];
+			return field ? $.trim(field.value) : '';
+		};
+		var subject = 'Job application: ' + get('role') + ' - ' + get('name');
+		var body = [
+			'Name: ' + get('name'),
+			'Phone / WhatsApp: ' + get('phone'),
+			'Email: ' + get('email'),
+			'City: ' + get('city'),
+			'Role: ' + get('role'),
+			'Teach: ' + get('mode'),
+			'FIDE ID: ' + get('fide_id'),
+			'FIDE rating: ' + get('rating'),
+			'Teaching experience: ' + get('experience'),
+			'',
+			get('message'),
+			'',
+			'(CV attached)'
+		].join('\n');
+		window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+	});
+
 	// Contact form: no server on GitHub Pages, so send the details as a WhatsApp message
 	$('[data-whatsapp-form]').on('submit', function (e) {
 		e.preventDefault();
