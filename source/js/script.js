@@ -35,7 +35,6 @@
 			'Email: ' + get('email'),
 			'City: ' + get('city'),
 			'Role: ' + get('role'),
-			'Teach: ' + get('mode'),
 			'FIDE ID: ' + get('fide_id'),
 			'FIDE rating: ' + get('rating'),
 			'Teaching experience: ' + get('experience'),
